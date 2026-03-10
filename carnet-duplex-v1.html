@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Carnet V1 - Duplex</title>
+    <link rel="stylesheet" href="./carnet-duplex-v1.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1 class="title">Carnet V1 - Frontal y Trasera</h1>
+
+      <section class="cards-grid">
+        <!-- FRONTAL -->
+        <article class="card front-card">
+          <div class="hero"></div>
+          <div class="avatar-slot" id="avatarSlot"></div>
+
+          <div class="content">
+            <h2 class="name" id="fullName"></h2>
+            <p class="role" id="roleLabel"></p>
+
+            <div class="divider"></div>
+
+            <div class="data-list">
+              <p>
+                <strong>Liga:</strong>
+                <span id="leagueName"></span>
+              </p>
+
+              <p>
+                <strong>Categoria:</strong>
+                <span id="category"></span>
+              </p>
+              <p>
+                <strong>Fecha de nacimiento:</strong>
+                <span id="birthDate"></span>
+              </p>
+              <p>
+                <strong class="rh">RH:</strong>
+                <span id="bloodType"></span>
+              </p>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="qr-area">
+              <div class="qr-slot" id="qrSlot"></div>
+              <p class="fvc-code" id="fvcCode"></p>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="front-bottom">
+              <p class="expedition">
+                Expedición:
+                <span id="issueDate"></span>
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- TRASERA -->
+        <article class="card back-card">
+          <div class="hero"></div>
+
+          <div class="content back-content">
+            <div class="club-box">
+              <div class="club-logo-slot" id="clubLogoSlot"></div>
+              <div>
+                <h3 class="club-name" id="clubNameBack"></h3>
+                <p class="club-sub">Club deportivo</p>
+              </div>
+            </div>
+
+            <div class="message-box">
+              Este carnet es personal e intransferible.
+              <br />
+              En caso de pérdida avisar a
+              <strong>livoleycesar@gmail.com</strong>
+            </div>
+
+            <div class="validity-wrap">
+              <div class="validity-pill">
+                <span class="validity-label">VIGENCIA HASTA:</span>
+                <strong id="validUntilBack">31-DIC-2026</strong>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script>
+      const data = {
+        fullName: "Samuel David Quintero Solano",
+        roleLabel: "Deportista",
+        leagueName: "Liga de Voleibol del Cesar",
+        clubName: "Club Halcones Voley",
+        category: "U13",
+        birthDate: "2014-01-05",
+        bloodType: "O+",
+        fvcCode: "FVC-1088990123",
+        issueDate: "2026-03-09",
+        validUntil: "31-DIC-2026",
+
+        avatarUrl: "./avatar-ia-hombre2.jpg",
+        clubLogoUrl: "./logo-club.webp",
+        qrUrl: "./qr-placeholder.svg",
+        leagueWatermarkUrl: "./logo-liga-cesar.png",
+      };
+
+      function initials(value) {
+        const parts = String(value || "")
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+        if (!parts.length) return "NA";
+        if (parts.length === 1)
+          return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+      }
+
+      function setText(id, value) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      }
+
+      function setImageWithFallback(
+        slotId,
+        src,
+        fallbackText,
+        fallbackClass
+      ) {
+        const slot = document.getElementById(slotId);
+        if (!slot) return;
+        slot.innerHTML = "";
+
+        if (src) {
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = fallbackText || "imagen";
+          img.loading = "eager";
+          img.onerror = () => {
+            slot.innerHTML = `<span class="${fallbackClass}">${initials(fallbackText)}</span>`;
+          };
+          slot.appendChild(img);
+          return;
+        }
+
+        slot.innerHTML = `<span class="${fallbackClass}">${initials(fallbackText)}</span>`;
+      }
+
+      setText("fullName", data.fullName);
+      setText("roleLabel", data.roleLabel);
+      setText("leagueName", data.leagueName);
+      setText("clubNameFront", data.clubName);
+      setText("clubNameBack", data.clubName);
+      setText("category", data.category);
+      setText("birthDate", data.birthDate);
+      setText("bloodType", data.bloodType);
+      setText("fvcCode", data.fvcCode);
+      setText("issueDate", data.issueDate);
+      setText("validUntil", data.validUntil);
+      setText("clubNameFront", data.clubName);
+      setText("issueDate", data.issueDate);
+
+      setImageWithFallback(
+        "avatarSlot",
+        data.avatarUrl,
+        data.fullName,
+        "fallback-avatar"
+      );
+      setImageWithFallback("qrSlot", data.qrUrl, "QR", "fallback-qr");
+      setImageWithFallback(
+        "clubLogoSlot",
+        data.clubLogoUrl,
+        data.clubName,
+        "fallback-club"
+      );
+
+      document.documentElement.style.setProperty(
+        "--league-watermark-url",
+        `url("${data.leagueWatermarkUrl}")`
+      );
+    </script>
+  </body>
+</html>
