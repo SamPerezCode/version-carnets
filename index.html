@@ -24,7 +24,6 @@
             <p class="role" id="roleLabel"></p>
 
             <div class="divider"></div>
-
             <div class="data-list">
               <p>
                 <strong>Liga:</strong>
@@ -35,10 +34,17 @@
                 <strong>Categoria:</strong>
                 <span id="category"></span>
               </p>
+
+              <p>
+                <strong>Documento:</strong>
+                <span id="documentNumber"></span>
+              </p>
+
               <p>
                 <strong>Fecha de nacimiento:</strong>
                 <span id="birthDate"></span>
               </p>
+
               <p>
                 <strong class="rh">RH:</strong>
                 <span id="bloodType"></span>
@@ -101,6 +107,7 @@
         leagueName: "Liga de Voleibol del Cesar",
         clubName: "Club Halcones Voley",
         category: "U13",
+        documentNumber: "1088990123",
         birthDate: "2014-01-05",
         bloodType: "O+",
         fvcCode: "FVC-1088990123",
@@ -112,7 +119,6 @@
         qrUrl: "./qr-placeholder.svg",
         leagueWatermarkUrl: "./logo-liga-cesar.png",
       };
-
       function initials(value) {
         const parts = String(value || "")
           .trim()
@@ -157,16 +163,14 @@
       setText("fullName", data.fullName);
       setText("roleLabel", data.roleLabel);
       setText("leagueName", data.leagueName);
-      setText("clubNameFront", data.clubName);
       setText("clubNameBack", data.clubName);
       setText("category", data.category);
+      setText("documentNumber", data.documentNumber);
       setText("birthDate", data.birthDate);
       setText("bloodType", data.bloodType);
       setText("fvcCode", data.fvcCode);
       setText("issueDate", data.issueDate);
-      setText("validUntil", data.validUntil);
-      setText("clubNameFront", data.clubName);
-      setText("issueDate", data.issueDate);
+      setText("validUntilBack", data.validUntil);
 
       setImageWithFallback(
         "avatarSlot",
